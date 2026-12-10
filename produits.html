@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café &amp; Feuille – Produits et commandes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Logo Café &amp; Feuille" class="logo-img">
+        <span>Café &amp; Feuille</span>
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="inscription.html">Inscription</a></li>
+          <li><a href="produits.html" class="actif">Produits et commandes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur page-produits">
+    <h1>Nos produits</h1>
+    <p class="intro">Choisissez vos quantités (de 0 à 99), puis validez votre commande.</p>
+
+    <form id="formCommande" novalidate>
+
+      <div class="catalogue">
+
+        <article class="produit" data-nom="Café moulu Arabica 250 g" data-prix="18">
+          <img src="images/cafe-moulu.jpg" alt="Café moulu Arabica 250 g">
+          <h3>Café moulu Arabica 250 g</h3>
+          <p class="description">Torréfaction moyenne, notes de chocolat.</p>
+          <p class="prix">18 DT</p>
+          <label>Quantité
+            <input type="number" class="quantite" min="0" max="99" value="0">
+          </label>
+          <p class="sous-total">Sous-total : <span>0</span> DT</p>
+          <span class="erreur"></span>
+        </article>
+
+        <article class="produit" data-nom="Thé vert à la menthe 100 g" data-prix="9">
+          <img src="images/the-vert.jpg" alt="Thé vert à la menthe 100 g">
+          <h3>Thé vert à la menthe 100 g</h3>
+          <p class="description">Feuilles de thé et menthe séchée.</p>
+          <p class="prix">9 DT</p>
+          <label>Quantité
+            <input type="number" class="quantite" min="0" max="99" value="0">
+          </label>
+          <p class="sous-total">Sous-total : <span>0</span> DT</p>
+          <span class="erreur"></span>
+        </article>
+
+        <article class="produit" data-nom="Capsules de café (boîte de 10)" data-prix="15">
+          <img src="images/capsules.jpg" alt="Capsules de café, boîte de 10">
+          <h3>Capsules de café (boîte de 10)</h3>
+          <p class="description">Compatibles machines courantes.</p>
+          <p class="prix">15 DT</p>
+          <label>Quantité
+            <input type="number" class="quantite" min="0" max="99" value="0">
+          </label>
+          <p class="sous-total">Sous-total : <span>0</span> DT</p>
+          <span class="erreur"></span>
+        </article>
+
+        <article class="produit" data-nom="Mug en céramique" data-prix="12">
+          <img src="images/mug.jpg" alt="Mug en céramique">
+          <h3>Mug en céramique</h3>
+          <p class="description">Mug artisanal 300 ml.</p>
+          <p class="prix">12 DT</p>
+          <label>Quantité
+            <input type="number" class="quantite" min="0" max="99" value="0">
+          </label>
+          <p class="sous-total">Sous-total : <span>0</span> DT</p>
+          <span class="erreur"></span>
+        </article>
+
+        <article class="produit" data-nom="Thé noir Earl Grey 100 g" data-prix="11">
+          <img src="images/earl-grey.jpg" alt="Thé noir Earl Grey 100 g">
+          <h3>Thé noir Earl Grey 100 g</h3>
+          <p class="description">Parfumé à la bergamote.</p>
+          <p class="prix">11 DT</p>
+          <label>Quantité
+            <input type="number" class="quantite" min="0" max="99" value="0">
+          </label>
+          <p class="sous-total">Sous-total : <span>0</span> DT</p>
+          <span class="erreur"></span>
+        </article>
+
+        <article class="produit" data-nom="Théière en verre" data-prix="35">
+          <img src="images/theiere.jpg" alt="Théière en verre 600 ml">
+          <h3>Théière en verre</h3>
+          <p class="description">Avec filtre inclus, 600 ml.</p>
+          <p class="prix">35 DT</p>
+          <label>Quantité
+            <input type="number" class="quantite" min="0" max="99" value="0">
+          </label>
+          <p class="sous-total">Sous-total : <span>0</span> DT</p>
+          <span class="erreur"></span>
+        </article>
+
+      </div>
+
+      <!-- Total en direct -->
+      <div class="barre-total">
+        <p>Total provisoire : <strong id="totalProvisoire">0</strong> DT</p>
+        <div class="boutons-formulaire">
+          <button type="submit" class="bouton">Valider la commande</button>
+          <button type="button" class="bouton bouton-contour" id="btnVider">Vider le panier</button>
+        </div>
+      </div>
+      <p class="erreur erreur-globale" id="erreurCommande"></p>
+    </form>
+
+    <!-- Récapitulatif rempli par JavaScript -->
+    <section id="recapCommande" class="recap cache" aria-live="polite"></section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-contenu">
+      <div>
+        <h3>Contact</h3>
+        <p>Email : <a href="mailto:contact@cafe-feuille.tn">contact@cafe-feuille.tn</a></p>
+        <p>WhatsApp : <a href="https://wa.me/21600000000">+216 00 000 000</a></p>
+      </div>
+      <div>
+        <h3>Informations légales</h3>
+        <p><a href="#">Mentions légales</a></p>
+        <p>Site réalisé dans le cadre d'un projet universitaire.</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Café &amp; Feuille – Tous droits réservés</p>
+  </footer>
+
+  <script src="js/commandes.js"></script>
+</body>
+</html>

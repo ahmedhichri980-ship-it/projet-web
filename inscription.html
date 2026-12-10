@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- Page 2 : Formulaire d'inscription -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café &amp; Feuille – Inscription</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== EN-TÊTE (identique sur les 3 pages) ========== -->
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Logo Café &amp; Feuille" class="logo-img">
+        <span>Café &amp; Feuille</span>
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="inscription.html" class="actif">Inscription</a></li>
+          <li><a href="produits.html">Produits et commandes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur page-formulaire">
+    <h1>Créer votre compte</h1>
+    <p class="intro">Les champs marqués d'une étoile <span class="etoile">*</span> sont obligatoires.</p>
+
+    <!-- novalidate : on désactive les messages du navigateur
+         pour afficher NOS messages écrits en JavaScript -->
+    <form id="formInscription" novalidate>
+
+      <!-- ----- Bloc 1 : identité ----- -->
+      <fieldset>
+        <legend>Vos informations</legend>
+
+        <div class="champ">
+          <label for="nom">Nom <span class="etoile">*</span></label>
+          <input type="text" id="nom" name="nom" placeholder="Ex : hichri">
+          <span class="erreur" id="erreur-nom"></span>
+        </div>
+
+        <div class="champ">
+          <label for="prenom">Prénom <span class="etoile">*</span></label>
+          <input type="text" id="prenom" name="prenom" placeholder="Ex : Ahmed">
+          <span class="erreur" id="erreur-prenom"></span>
+        </div>
+
+        <div class="champ">
+          <label for="email">Adresse email <span class="etoile">*</span></label>
+          <input type="email" id="email" name="email" placeholder="exemple@mail.com">
+          <span class="erreur" id="erreur-email"></span>
+        </div>
+
+        <div class="champ">
+          <label for="telephone">Téléphone <span class="etoile">*</span></label>
+          <input type="tel" id="telephone" name="telephone" placeholder="8 chiffres, ex : 20123456">
+          <span class="erreur" id="erreur-telephone"></span>
+        </div>
+
+        <div class="champ">
+          <label for="motdepasse">Mot de passe <span class="etoile">*</span></label>
+          <input type="password" id="motdepasse" name="motdepasse" placeholder="8 caractères minimum, avec un chiffre">
+          <span class="erreur" id="erreur-motdepasse"></span>
+        </div>
+
+        <div class="champ">
+          <label for="confirmation">Confirmer le mot de passe <span class="etoile">*</span></label>
+          <input type="password" id="confirmation" name="confirmation">
+          <span class="erreur" id="erreur-confirmation"></span>
+        </div>
+      </fieldset>
+
+      <!-- ----- Bloc 2 : adresse (listes déroulantes liées) ----- -->
+      <fieldset>
+        <legend>Votre adresse</legend>
+
+        <div class="champ">
+          <label for="pays">Pays <span class="etoile">*</span></label>
+          <select id="pays" name="pays">
+            <option value="">-- Choisir un pays --</option>
+            <option value="Tunisie">Tunisie</option>
+            <option value="Algérie">Algérie</option>
+            <option value="Maroc">Maroc</option>
+            <option value="France">France</option>
+          </select>
+          <span class="erreur" id="erreur-pays"></span>
+        </div>
+
+        <div class="champ">
+          <label for="ville">Ville <span class="etoile">*</span></label>
+          <!-- Les villes sont ajoutées par JavaScript selon le pays choisi -->
+          <select id="ville" name="ville" disabled>
+            <option value="">-- Choisissez d'abord un pays --</option>
+          </select>
+          <span class="erreur" id="erreur-ville"></span>
+        </div>
+      </fieldset>
+
+      <!-- ----- Bloc 3 : préférences ----- -->
+      <fieldset>
+        <legend>Vos préférences</legend>
+
+        <!-- Boutons radio : un seul choix possible -->
+        <div class="champ">
+          <span class="titre-groupe">Catégorie préférée <span class="etoile">*</span></span>
+          <div class="groupe">
+            <label><input type="radio" name="categorie" value="Café"> Café</label>
+            <label><input type="radio" name="categorie" value="Thé"> Thé</label>
+            <label><input type="radio" name="categorie" value="Accessoires"> Accessoires</label>
+          </div>
+          <span class="erreur" id="erreur-categorie"></span>
+        </div>
+
+        <!-- Cases à cocher : plusieurs choix possibles -->
+        <div class="champ">
+          <span class="titre-groupe">Je souhaite recevoir (au moins un choix) <span class="etoile">*</span></span>
+          <div class="groupe">
+            <label><input type="checkbox" name="newsletter" value="Nouveautés café et thé"> Nouveautés café et thé</label>
+            <label><input type="checkbox" name="newsletter" value="Offres promotionnelles"> Offres promotionnelles</label>
+          </div>
+          <span class="erreur" id="erreur-newsletter"></span>
+        </div>
+
+        <div class="champ">
+          <label class="case-cgu">
+            <input type="checkbox" id="cgu" name="cgu">
+            J'accepte les conditions d'utilisation <span class="etoile">*</span>
+          </label>
+          <span class="erreur" id="erreur-cgu"></span>
+        </div>
+      </fieldset>
+
+      <div class="boutons-formulaire">
+        <button type="submit" class="bouton">S'inscrire</button>
+        <button type="reset" class="bouton bouton-contour" id="btnReset">Effacer</button>
+      </div>
+    </form>
+
+    <!-- Zone remplie par JavaScript si tout est valide -->
+    <section id="confirmationInscription" class="recap cache" aria-live="polite"></section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-contenu">
+      <div>
+        <h3>Contact</h3>
+        <p>Email : <a href="mailto:contact@cafe-feuille.tn">contact@cafe-feuille.tn</a></p>
+        <p>WhatsApp : <a href="https://wa.me/21600000000">+216 00 000 000</a></p>
+      </div>
+      <div>
+        <h3>Informations légales</h3>
+        <p><a href="#">Mentions légales</a></p>
+        <p>Site réalisé dans le cadre d'un projet universitaire.</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Café &amp; Feuille – Tous droits réservés</p>
+  </footer>
+
+  <script src="js/inscription.js"></script>
+</body>
+</html>
